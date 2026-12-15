@@ -14,6 +14,9 @@ import (
 
 	"github.com/bootdotdev/learn-cicd-starter/internal/database"
 
+	"strconv"
+	"time"
+
 	_ "github.com/tursodatabase/libsql-client-go/libsql"
 )
 
@@ -89,10 +92,14 @@ func main() {
 
 	router.Mount("/v1", v1Router)
 	srv := &http.Server{
-		Addr:    ":" + port,
-		Handler: router,
+		Addr:              ":" + port,
+		Handler:           router,
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
+		WriteTimeout:      15 * time.Second,
+		IdleTimeout:       60 * time.Second,
 	}
 
-	log.Printf("Serving on port: %s\n", port)
+	log.Printf("Serving on port: %s\n", strconv.Quote(port))
 	log.Fatal(srv.ListenAndServe())
 }
