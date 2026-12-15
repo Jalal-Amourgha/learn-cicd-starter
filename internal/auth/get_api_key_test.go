@@ -3,7 +3,6 @@ package auth
 import (
 	"net/http"
 	"testing"
-	"salam"
 )
 
 func TestGetAPIKey(t *testing.T) {
